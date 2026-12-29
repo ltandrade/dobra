@@ -5,20 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dobra — distorções em loop</title>
 <meta name="claude:search" content="Prévia interativa do painel Dobra, um plugin de distorções de imagem em loop. Abre uma imagem, escolhe entre doze efeitos como onda, derreter, fatias, RGB, pixel sort e pontilhado, ajusta força, tamanho e ângulo, e gera um GIF animado que fecha o loop. Interface clara, minimalista, com tipografia serifada itálica em grid suíço.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Pixelify+Sans:wght@400;600&display=swap">
 <link rel="stylesheet" href="dobra.css">
 </head>
 <body>
 <div class="painel">
 
   <div class="topo">
-    <div class="linha">
-      <span class="label">Dobra</span>
-      <span class="label direita" id="versao">v1.0 ✦ loop</span>
-    </div>
-    <div class="titulo">Distorções<br>em loop</div>
+    <span class="label">Dobra</span>
+    <span class="label direita" id="versao">v1.0 ✦ loop</span>
   </div>
 
+  <div class="mesa">
   <div class="bloco previa">
+    <div class="barra">Prévia</div>
+    <div class="titulo">Distorções em loop</div>
     <div class="moldura" id="moldura"><img id="previa" alt="Prévia do loop"></div>
     <div class="linha">
       <span class="label" id="status">Carregando…</span>
@@ -30,13 +31,14 @@
     </div>
   </div>
 
+  <div class="controles">
   <div class="bloco">
-    <div class="cab"><span class="label num">01</span><span class="label">Efeito</span></div>
+    <div class="barra">Efeito</div>
     <div class="efeitos" id="efeitos"></div>
   </div>
 
   <div class="bloco">
-    <div class="cab"><span class="label num">02</span><span class="label">Ajuste</span></div>
+    <div class="barra">Ajuste</div>
     <div class="ajuste"><span class="nome">Força</span><input type="range" id="forca" min="0" max="100" value="50"><span class="valor" id="v-forca">50</span></div>
     <div class="ajuste"><span class="nome">Tamanho</span><input type="range" id="tamanho" min="0" max="100" value="50"><span class="valor" id="v-tamanho">50</span></div>
     <div class="ajuste"><span class="nome">Ângulo</span><input type="range" id="angulo" min="-180" max="180" value="0"><span class="valor" id="v-angulo">0°</span></div>
@@ -47,18 +49,22 @@
   </div>
 
   <div class="bloco">
-    <div class="cab"><span class="label num">03</span><span class="label">Loop</span></div>
+    <div class="barra">Loop</div>
     <div class="grupo"><span class="nome">Quadros</span><div class="chips" id="g-quadros"></div></div>
     <div class="grupo"><span class="nome">Duração</span><div class="chips" id="g-duracao"></div></div>
     <div class="grupo"><span class="nome">Tamanho do GIF</span><div class="chips" id="g-lado"></div></div>
   </div>
 
   <div class="bloco acoes">
+    <div class="barra">Saída</div>
     <div class="btn preto" id="aplicar">Aplicar na camada</div>
     <div class="btn lima" id="gif">Salvar GIF em loop</div>
     <div class="btn contorno so-ps" id="video">Montar vídeo ↗</div>
     <div class="nota" id="nota"></div>
     <div class="so-web" id="saida-web"></div>
+  </div>
+
+  </div>
   </div>
 
 </div>
